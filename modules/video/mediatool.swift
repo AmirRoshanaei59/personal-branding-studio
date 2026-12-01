@@ -193,6 +193,7 @@ func cmdFaceq(_ a: [String]) {
 
 func cmdCutout(_ a: [String]) {
     guard a.count >= 2 else { fail("usage: cutout <img> <out.png>") }
+    #if compiler(>=5.9)   // VNGenerateForegroundInstanceMaskRequest is only in the macOS 14 SDK (Swift 5.9+)
     guard #available(macOS 14.0, *) else { fail("cutout needs macOS 14") }
     let img = loadImage(a[0], maxpx: 2000)
     let handler = VNImageRequestHandler(cgImage: img, options: [:])
@@ -206,6 +207,9 @@ func cmdCutout(_ a: [String]) {
     guard let cg = CIContext().createCGImage(ci, from: ci.extent) else { out(["ok": false]); return }
     write(cg, a[1], png: true)
     out(["ok": true, "w": cg.width, "h": cg.height])
+    #else
+    out(["ok": false])   // older SDK: no background removal; the caller falls back
+    #endif
 }
 
 @main

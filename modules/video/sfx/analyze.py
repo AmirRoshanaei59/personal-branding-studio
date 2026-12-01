@@ -6,7 +6,7 @@ def analyze(path):
     rms = []
     for i in range(0, len(a), n):
         ch = a[i:i+n]
-        ms = math.sumprod(ch, ch) / len(ch) if len(ch) else 0
+        ms = sum(x * x for x in ch) / len(ch) if len(ch) else 0
         rms.append(10 * math.log10(ms / 32768.0**2 + 1e-12))
     # بلندی اوج: میانگین ۵۰ میلی‌ثانیه‌ی دور هر قاب (وسط‌چین، نه رو به جلو)
     sm = []
